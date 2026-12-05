@@ -1,0 +1,23 @@
+[package]
+name = "pqc-check-api"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[[bin]]
+name = "pqc-check-api"
+path = "src/main.rs"
+
+# AWS Lambda custom-runtime entry point (provided.al2023 requires the name `bootstrap`).
+[[bin]]
+name = "bootstrap"
+path = "src/bin/bootstrap.rs"
+
+[dependencies]
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+codegen-units = 1

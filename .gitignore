@@ -1,0 +1,7 @@
+target
+dist
+node_modules
+.env
+.env.local
+*.csv
+.DS_Store
